@@ -13,18 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Ensure single-file page exists
+
+      - name: Fetch latest single-file page
         run: |
-          if [ ! -s index.html ]; then
-            curl -L --fail --retry 3 --max-time 180 -o index.html "https://aka.doubaocdn.com/s/sArUeaHds9"
-          fi
+          curl -L --fail --retry 3 --max-time 240 -o index.html "https://aka.doubaocdn.com/s/B3ZAIxGenZ"
           touch .nojekyll
           ls -lh index.html
-      - name: Commit
+          head -c 120 index.html; echo
+
+      - name: Commit if changed
         run: |
           git rm -q --ignore-unmatch pages-status.txt || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html .nojekyll
-          git commit -m "chore: tidy repo" || echo "nothing to commit"
-          git push
+          git add -A index.html .nojekyll
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore: update page"
+            git push
+          fi
