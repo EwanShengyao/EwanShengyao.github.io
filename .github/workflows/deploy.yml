@@ -16,10 +16,9 @@ jobs:
 
       - name: Fetch latest single-file page
         run: |
-          curl -L --fail --retry 3 --max-time 240 -o index.html "https://aka.doubaocdn.com/s/B3ZAIxGenZ"
+          curl -L --fail --retry 3 --max-time 240 -o index.html "https://aka.doubaocdn.com/s/GFMwQVDFp7"
           touch .nojekyll
           ls -lh index.html
-          head -c 120 index.html; echo
 
       - name: Commit if changed
         run: |
